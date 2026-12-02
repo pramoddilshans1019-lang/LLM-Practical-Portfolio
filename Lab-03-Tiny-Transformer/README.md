@@ -2,7 +2,7 @@
 
 ## Session
 Week 3 practical: Building a decoder-only (GPT-style) Transformer from scratch in PyTorch.  
-Notebook: [`notebooks/Lab-03-Tiny-Transformer.ipynb`](notebooks/Lab-03-Tiny-Transformer.ipynb), run on Google Colab (CPU runtime, because no free GPU was available at the time).
+Notebook: [`notebooks/Lab_03_Tiny_Transformer.ipynb`](notebooks/Lab_03_Tiny_Transformer.ipynb), run on Google Colab (CPU runtime, because no free GPU was available at the time).
 
 ## Objective
 Implement every component of a small Transformer language model, train it for next-token prediction on the TinyStories dataset, evaluate it with validation loss and perplexity, generate stories, and study how model settings affect performance.
