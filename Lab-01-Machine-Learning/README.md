@@ -2,7 +2,7 @@
 
 ## Session
 Week 1 practical: Text preprocessing, Bag-of-Words / TF-IDF and classical machine learning.  
-Notebook: [`notebook/Lab-01-Machine-Learning.ipynb`](notebook/Lab-01-Machine-Learning.ipynb), run on Google Colab.
+Notebook: [`notebook/Lab_01_Machine_Learning.ipynb`](notebook/Lab_01_Machine_Learning.ipynb), run on Google Colab.
 
 ## Objective
 Practise basic NLP tasks by building a complete sentiment classifier: clean raw review text, explore it, turn it into numerical features with Bag-of-Words, train classical machine learning models, evaluate them, and test them on new sentences.
