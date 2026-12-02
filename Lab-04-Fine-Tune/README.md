@@ -2,8 +2,7 @@
 
 ## Session
 Week 4 practical: Parameter-efficient fine-tuning (PEFT) of a small instruction-tuned LLM.  
-Notebook: [`notebooks/Lab-04-Fine-Tune.ipynb`](notebooks/Lab-04-Fine-Tune.ipynb), run on Google Colab with an NVIDIA Tesla T4 GPU (14.6 GB).
-
+Notebook: [`notebooks/Lab_04_Fine_Tune.ipynb`](notebooks/Lab_04_Fine_Tune.ipynb), run on Google Colab with an NVIDIA Tesla T4 GPU (14.6 GB).
 ## Objective
 Fine-tune a small instruction-tuned causal language model on a custom domain dataset using LoRA with 4-bit quantisation (QLoRA), then compare the original and fine-tuned models on the same questions, including questions that were not in the training data.
 
