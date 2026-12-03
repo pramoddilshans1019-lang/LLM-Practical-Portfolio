@@ -1,7 +1,7 @@
 # Final Reflection
 
 ## What I built
-Across the practical sessions I moved from a classical machine learning pipeline to building a Transformer from scratch, adapting a real pre-trained LLM, and finally grounding an LLM in documents with RAG. Taken together, the labs follow the same path as the history of NLP: from counting words, to learning context with attention, to adapting large pre-trained models efficiently, and then to connecting them to external knowledge.
+Across the practical sessions I moved from a classical machine learning pipeline to building a Transformer from scratch, adapting a real pre-trained LLM, grounding an LLM in documents with RAG, and finally giving it tools and memory as an agent. Taken together, the labs follow the same path as the history of NLP: from counting words, to learning context with attention, to adapting large pre-trained models efficiently, and then to connecting them to external knowledge.
 
 ## Key lessons
 
@@ -20,8 +20,11 @@ In Lab 04, QLoRA let me fine-tune a 0.5B model on a free T4 GPU by training only
 **5. RAG makes knowledge updatable and verifiable, but has its own failure modes.**
 In Lab 05 I built a local University AI Assistant with LangChain, ChromaDB, Ollama and Streamlit, and extended it so users can upload their own PDFs. A newly uploaded PDF was usable within a second, with no retraining, and every answer showed its source file and page. The assistant never hallucinated and correctly refused an out-of-scope question. Its failures were *false refusals*: the right chunk was retrieved, but the small 3B model refused because the question used words ("C1 report", "lab 4") that did not appear in the text. Inspecting the retrieved sources taught me to separate retrieval failures from generation failures, and confirmed the conclusion from Lab 04 from the other side: RAG fixes the knowledge problem that fine-tuning cannot, but answer quality still depends on the LLM and on how the question is phrased.
 
-**6. Engineering problems are part of the work.**
-I ran into practical issues that are common in real LLM work: no free GPU available, so Lab 03 had to train on CPU with reduced settings; a CSV parsing problem in Lab 01; a PowerShell execution-policy block in Lab 05; and a mixed-precision error in Lab 04 (`not implemented for 'BFloat16'`) caused by a newer TRL version on a T4 GPU, which I fixed by training the LoRA adapters in fp32. Debugging these taught me to read tracebacks carefully and understand data types and hardware limits.
+**6. Agents are only as reliable as their weakest step.**
+In Lab 06 my agent chose the correct tool in every test, from opening Windows Calculator to searching files and recalling my name from SQLite after a restart. But the failures were revealing: the small model sent malformed tool arguments and then claimed the action had succeeded; memory extraction saved meaningless "facts"; and when the agent wrote its own search query, RAG retrieved the wrong chunks and the model invented an answer that the fixed Lab 05 pipeline had got right. Giving an LLM more autonomy multiplies the places where it can go wrong, so agents need honest error reporting, safe tool design (no overwriting files, no typing into existing documents) and enforced grounding.
+
+**7. Engineering problems are part of the work.**
+I ran into practical issues that are common in real LLM work: no free GPU available, so Lab 03 had to train on CPU with reduced settings; a CSV parsing problem in Lab 01; a PowerShell execution-policy block in Lab 05; tool-argument, Notepad and memory-extraction bugs in Lab 06; and a mixed-precision error in Lab 04 (`not implemented for 'BFloat16'`) caused by a newer TRL version on a T4 GPU, which I fixed by training the LoRA adapters in fp32. Debugging these taught me to read tracebacks carefully and understand data types and hardware limits.
 
 ## Skills gained
 - Text preprocessing, feature engineering and classical model evaluation (accuracy, precision, recall, F1, confusion matrix)
@@ -29,6 +32,7 @@ I ran into practical issues that are common in real LLM work: no free GPU availa
 - Parameter-efficient fine-tuning with LoRA / QLoRA using Hugging Face `transformers`, `peft` and `trl`
 - Designing fair evaluations that compare models on the same seen and unseen inputs
 - Building a local RAG application with LangChain, ChromaDB, Ollama and Streamlit, including multi-document upload
+- Building tool-using agents with short-term, long-term (SQLite) and working memory
 - Working with GPU and CPU constraints in cloud notebooks, and building simple Gradio and Streamlit interfaces
 
 ## Looking ahead

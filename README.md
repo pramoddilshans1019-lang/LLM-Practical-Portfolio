@@ -14,6 +14,7 @@ This repository documents the practical laboratory work for PUSL3205. Each lab h
 | [Lab 03](Lab-03-Tiny-Transformer/) | Tiny Transformer language model | Masked multi-head self-attention, positional embeddings, residuals, layer norm, next-token prediction | Validation perplexity **3.61** (vs 97 for random) |
 | [Lab 04](Lab-04-Fine-Tune/) | Fine-tuning an LLM with LoRA / QLoRA | 4-bit NF4 quantisation, LoRA adapters, TRL `SFTTrainer`, base vs fine-tuned evaluation | **1.75%** of parameters trained; loss 3.39 → 0.26 |
 | [Lab 05](Lab-05-RAG-Pipeline/) | RAG pipeline: University AI Assistant | LangChain, ChromaDB, Ollama (Llama 3.2 3B, Qwen3 Embedding), Streamlit, multi-PDF upload | 5 PDFs indexed; grounded answers with sources, no hallucinations |
+| [Lab 06](Lab-06-AI-Agents/) | Tool-using AI agents with memory and RAG | LangChain `bind_tools`, Ollama, 6 desktop tools, SQLite long-term memory, agentic RAG | Correct tool chosen in every test; memory survives restart |
 
 [Final reflection](Final-Reflection.md)
 
@@ -37,6 +38,10 @@ LLM-Practical-Portfolio/
 │   ├── README.md
 │   ├── code/
 │   └── screenshots/
+├── Lab-06-AI-Agents/
+│   ├── README.md
+│   ├── code/
+│   └── screenshots/
 └── Final-Reflection.md
 ```
 
@@ -46,6 +51,7 @@ LLM-Practical-Portfolio/
 - PyTorch, Hugging Face `datasets`, `transformers`, `peft`, `trl`, `bitsandbytes`, `accelerate`
 - Gradio (story-generator interface in Lab 03)
 - LangChain, ChromaDB, Ollama and Streamlit (local RAG app in Lab 05)
+- LangChain tool calling, SQLite, pyautogui and psutil (AI agents in Lab 06)
 
 ## How to run
-Open any notebook in Google Colab (File → Upload notebook) and choose Runtime → Run all. Labs 03 and 04 run best on a GPU runtime (Runtime → Change runtime type → T4 GPU). Lab 05 runs locally: follow `Lab-05-RAG-Pipeline/code/SETUP.md`.
+Open any notebook in Google Colab (File → Upload notebook) and choose Runtime → Run all. Labs 03 and 04 run best on a GPU runtime (Runtime → Change runtime type → T4 GPU). Labs 05 and 06 run locally: follow `Lab-05-RAG-Pipeline/code/SETUP.md`, then `Lab-06-AI-Agents/code/RUN_LAB6.md`.
